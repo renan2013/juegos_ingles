@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordPlay A1-A2 — Aprende Inglés Jugando</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">🦉</span>
+        <div>
+          <h1>WordPlay <span class="badge">A1</span></h1>
+          <p class="subtitle">Vocabulario y memoria en inglés básico</p>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill" title="Puntos de experiencia">
+          <span>⭐</span>
+          <strong id="xp-count">0</strong>
+          <small>XP</small>
+        </div>
+        <div class="stat-pill" title="Racha actual">
+          <span>🔥</span>
+          <strong id="streak-count">0</strong>
+          <small>Racha</small>
+        </div>
+        <div class="stat-pill" title="Palabras dominadas">
+          <span>🎓</span>
+          <strong id="mastered-count">0</strong>
+          <small id="total-words-label">/ 0</small>
+        </div>
+        <button id="sound-toggle" class="icon-btn" type="button" aria-label="Activar o silenciar efectos de sonido" title="Sonido">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <section class="controls-panel" aria-label="Configuración del juego">
+      <div class="mode-tabs" role="tablist" aria-label="Modos de juego">
+        <button class="mode-tab active" data-mode="memory" role="tab" aria-selected="true">
+          🃏 Parejas
+        </button>
+        <button class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">
+          ⚡ Quiz Rápido
+        </button>
+        <button class="mode-tab" data-mode="flashcards" role="tab" aria-selected="false">
+          📚 Tarjetas
+        </button>
+      </div>
+
+      <div class="category-bar" id="category-bar" aria-label="Categorías de vocabulario"></div>
+    </section>
+
+    <main id="game-stage" class="game-stage" aria-live="polite"></main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

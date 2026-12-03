@@ -3,63 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WordPlay A1-A2 — Aprende Inglés Jugando</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Juegos para Aprender Inglés</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1b2437;
+      --muted: #5b6782;
+      --primary: #4f46e5;
+      --border: #dce4f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #e0e7ff 0%, var(--bg) 50%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 18px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 10px 24px rgba(27, 36, 55, 0.06);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+    .icon { font-size: 2.4rem; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      background: #e0e7ff;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+    .cta {
+      margin-top: auto;
+      padding-top: 8px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-logo" aria-hidden="true">🦉</span>
-        <div>
-          <h1>WordPlay <span class="badge">A1</span></h1>
-          <p class="subtitle">Vocabulario y memoria en inglés básico</p>
-        </div>
-      </div>
-
-      <div class="stats-bar">
-        <div class="stat-pill" title="Puntos de experiencia">
-          <span>⭐</span>
-          <strong id="xp-count">0</strong>
-          <small>XP</small>
-        </div>
-        <div class="stat-pill" title="Racha actual">
-          <span>🔥</span>
-          <strong id="streak-count">0</strong>
-          <small>Racha</small>
-        </div>
-        <div class="stat-pill" title="Palabras dominadas">
-          <span>🎓</span>
-          <strong id="mastered-count">0</strong>
-          <small id="total-words-label">/ 0</small>
-        </div>
-        <button id="sound-toggle" class="icon-btn" type="button" aria-label="Activar o silenciar efectos de sonido" title="Sonido">
-          🔊
-        </button>
-      </div>
+  <div class="wrap">
+    <header>
+      <h1>🎮 Juegos para Aprender Inglés</h1>
+      <p>Elige un juego para empezar a practicar</p>
     </header>
 
-    <section class="controls-panel" aria-label="Configuración del juego">
-      <div class="mode-tabs" role="tablist" aria-label="Modos de juego">
-        <button class="mode-tab active" data-mode="memory" role="tab" aria-selected="true">
-          🃏 Parejas
-        </button>
-        <button class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">
-          ⚡ Quiz Rápido
-        </button>
-        <button class="mode-tab" data-mode="flashcards" role="tab" aria-selected="false">
-          📚 Tarjetas
-        </button>
-      </div>
-
-      <div class="category-bar" id="category-bar" aria-label="Categorías de vocabulario"></div>
-    </section>
-
-    <main id="game-stage" class="game-stage" aria-live="polite"></main>
+    <main class="grid">
+      <a class="card" href="./vocabulario-a1/">
+        <span class="icon">🦉</span>
+        <span class="badge">Nivel A1</span>
+        <h2>WordPlay — Vocabulario</h2>
+        <p>Juego de parejas, quiz rápido y tarjetas con pronunciación en inglés.</p>
+        <span class="cta">Jugar ahora →</span>
+      </a>
+    </main>
   </div>
-
-  <script src="data.js"></script>
-  <script src="audio.js"></script>
-  <script src="app.js"></script>
 </body>
 </html>
