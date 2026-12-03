@@ -3,36 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kim Academy by Teacher Kim — WordPlay A1</title>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <title>Kim Academy — WordPlay A1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
-  <div class="app-shell">
-    <div class="academy-banner">
-      <div class="academy-title">🐿️ Kim Academy</div>
-      <div class="academy-sub">by Teacher Kim · San José, Costa Rica</div>
-    </div>
-
-    <header class="topbar">
-      <div class="brand">
+  <header class="duo-navbar">
+    <div class="duo-navbar-inner">
+      <div class="academy-brand">
+        <span class="academy-mascot" aria-hidden="true">🐿️</span>
         <div>
-          <h1>WordPlay <span class="badge">A1</span></h1>
-          <p class="subtitle">Vocabulario y memoria en inglés básico</p>
+          <div class="academy-title">Kim Academy</div>
+          <div class="academy-sub">by Teacher Kim · WordPlay <span class="badge">A1</span></div>
         </div>
       </div>
 
       <div class="stats-bar">
-        <div class="stat-pill" title="Puntos de experiencia">
-          <span>⭐</span>
+        <div class="stat-pill xp-pill" title="Puntos de experiencia">
+          <span>⚡</span>
           <strong id="xp-count">0</strong>
           <small>XP</small>
         </div>
-        <div class="stat-pill" title="Racha actual">
+        <div class="stat-pill streak-pill" title="Racha actual">
           <span>🔥</span>
           <strong id="streak-count">0</strong>
-          <small>Racha</small>
         </div>
-        <div class="stat-pill" title="Palabras dominadas">
+        <div class="stat-pill mastered-pill" title="Palabras dominadas">
           <span>🎓</span>
           <strong id="mastered-count">0</strong>
           <small id="total-words-label">/ 0</small>
@@ -41,7 +39,17 @@
           🔊
         </button>
       </div>
-    </header>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <div class="progress-row" aria-label="Progreso de la ronda">
+      <a class="close-btn" href="../" title="Volver al inicio" aria-label="Volver al inicio">✕</a>
+      <div class="duo-progress-track">
+        <div class="duo-progress-fill" id="round-progress" style="width: 0%"></div>
+      </div>
+      <span class="progress-label" id="progress-label">0%</span>
+    </div>
 
     <section class="controls-panel" aria-label="Configuración del juego">
       <div class="mode-tabs" role="tablist" aria-label="Modos de juego">
@@ -62,16 +70,13 @@
     <main id="game-stage" class="game-stage" aria-live="polite"></main>
 
     <footer class="site-footer">
-      <div>
-        <a class="back-link" href="../">← Todos los juegos</a>
-      </div>
       <div><strong>Kim Academy by Teacher Kim</strong>, San José, Costa Rica</div>
       <div>Desarrollado por <a href="https://renangalvan.net" target="_blank" rel="noopener">renangalvan.net</a>, 506 87777849 - 2027</div>
     </footer>
   </div>
 
-  <script src="data.js"></script>
-  <script src="audio.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=3"></script>
+  <script src="audio.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

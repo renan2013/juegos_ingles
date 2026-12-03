@@ -31,6 +31,14 @@ const streakEl = document.getElementById("streak-count");
 const masteredEl = document.getElementById("mastered-count");
 const totalWordsEl = document.getElementById("total-words-label");
 const soundToggleBtn = document.getElementById("sound-toggle");
+const roundProgressEl = document.getElementById("round-progress");
+const progressLabelEl = document.getElementById("progress-label");
+
+function setRoundProgress(current, total) {
+  const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+  if (roundProgressEl) roundProgressEl.style.width = `${pct}%`;
+  if (progressLabelEl) progressLabelEl.textContent = `${pct}%`;
+}
 
 function loadProgress() {
   try {
@@ -159,6 +167,7 @@ function initMemoryGame() {
 
 function renderMemoryGame() {
   const { cards, flippedIndices, matchedPairs, totalPairs, moves } = state.memory;
+  setRoundProgress(matchedPairs, totalPairs);
 
   if (matchedPairs === totalPairs && totalPairs > 0) {
     stageEl.innerHTML = `
@@ -288,15 +297,16 @@ function initQuizGame() {
 
 function renderQuizGame() {
   const { questions, current, score } = state.quiz;
+  setRoundProgress(current, questions.length);
 
   if (current >= questions.length) {
     AudioFX.playWin();
     stageEl.innerHTML = `
       <div class="victory-banner">
-        <div style="font-size:3rem">🏆</div>
-        <h2>¡Quiz completado!</h2>
+        <div style="font-size:3.2rem">🏆</div>
+        <h2>¡Lección completada!</h2>
         <p>Acertaste <strong>${score}</strong> de <strong>${questions.length}</strong> preguntas.</p>
-        <button class="btn btn-primary" id="quiz-restart">Nuevo Quiz</button>
+        <button class="btn btn-primary" id="quiz-restart">Practicar otra vez</button>
       </div>
     `;
     document.getElementById("quiz-restart").addEventListener("click", initQuizGame);
@@ -305,25 +315,32 @@ function renderQuizGame() {
 
   const q = questions[current];
   const promptText = q.enToEs ? q.word.en : q.word.es;
-  const directionText = q.enToEs ? "¿Qué significa en español?" : "¿Cómo se dice en inglés?";
+  const directionText = q.enToEs ? "Selecciona el significado correcto" : "¿Cómo se dice en inglés?";
 
   stageEl.innerHTML = `
     <div class="stage-header">
-      <h2 class="stage-title">Quiz Rápido</h2>
+      <h2 class="stage-title">${directionText}</h2>
       <div class="stage-meta">
         <span>Pregunta ${current + 1}/${questions.length}</span>
         <span>Aciertos: ${score}</span>
       </div>
     </div>
     <div class="quiz-box">
-      <div class="quiz-prompt-card">
-        <span class="quiz-emoji">${q.word.emoji}</span>
-        <p class="quiz-word">${promptText}</p>
-        <p style="margin:0 0 12px; color: var(--text-muted)">${directionText}</p>
-        <button class="btn btn-soft" id="quiz-speak" type="button">🔊 Escuchar en inglés</button>
+      <div class="quiz-speech-row">
+        <div class="quiz-mascot-bubble" aria-hidden="true">🐿️</div>
+        <div class="quiz-prompt-bubble">
+          <div class="quiz-word-wrap">
+            <span class="quiz-emoji">${q.word.emoji}</span>
+            <div>
+              <p class="quiz-word">${promptText}</p>
+              <p class="quiz-dir">${q.enToEs ? "Inglés → Español" : "Español → Inglés"}</p>
+            </div>
+          </div>
+          <button class="btn btn-soft" id="quiz-speak" type="button">🔊 Escuchar</button>
+        </div>
       </div>
       <div class="quiz-options" id="quiz-options"></div>
-      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <div id="quiz-feedback-slot"></div>
     </div>
   `;
 
@@ -336,11 +353,11 @@ function renderQuizGame() {
   }
 
   const optionsEl = document.getElementById("quiz-options");
-  q.options.forEach((opt) => {
+  q.options.forEach((opt, idx) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "quiz-option";
-    btn.textContent = opt.text;
+    btn.innerHTML = `<span class="opt-num">${idx + 1}</span><span>${opt.text}</span>`;
     btn.addEventListener("click", () => handleQuizAnswer(btn, opt, q));
     optionsEl.appendChild(btn);
   });
@@ -358,33 +375,44 @@ function handleQuizAnswer(selectedBtn, opt, q) {
     }
   });
 
-  const feedbackEl = document.getElementById("quiz-feedback");
-  if (opt.isCorrect) {
+  const feedbackSlot = document.getElementById("quiz-feedback-slot");
+  const isOk = opt.isCorrect;
+
+  if (isOk) {
     state.quiz.score += 1;
     state.streak += 1;
     AudioFX.playSuccess();
     addXP(15);
-    feedbackEl.textContent = `✅ ¡Correcto! "${q.word.en}" = "${q.word.es}"`;
-    feedbackEl.style.color = "var(--success)";
   } else {
     selectedBtn.classList.add("wrong");
     state.streak = 0;
     AudioFX.playError();
     saveProgress();
     updateStatsUI();
-    feedbackEl.textContent = `❌ Era "${q.enToEs ? q.word.es : q.word.en}".`;
-    feedbackEl.style.color = "var(--danger)";
   }
 
   if (!q.enToEs) {
     AudioFX.speakEnglish(q.word.en);
   }
 
-  setTimeout(() => {
+  setRoundProgress(state.quiz.current + 1, state.quiz.questions.length);
+
+  feedbackSlot.innerHTML = `
+    <div class="duo-feedback-banner ${isOk ? "correct" : "wrong"}">
+      <div class="feedback-msg">
+        ${isOk ? `✅ ¡Excelente! "${q.word.en}" = "${q.word.es}"` : `❌ Respuesta correcta: "${q.enToEs ? q.word.es : q.word.en}"`}
+      </div>
+      <button class="btn ${isOk ? "btn-success" : "btn-danger"}" id="quiz-next-btn" type="button">
+        ${isOk ? "Continuar" : "Entendido"}
+      </button>
+    </div>
+  `;
+
+  document.getElementById("quiz-next-btn").addEventListener("click", () => {
     state.quiz.current += 1;
     state.quiz.answered = false;
     renderQuizGame();
-  }, 1150);
+  });
 }
 
 /* ---------------- MODO 3: TARJETAS (FLASHCARDS) ---------------- */
@@ -401,6 +429,7 @@ function renderFlashcards() {
   const words = getFilteredWords();
   const word = words[state.flashIndex];
   const isMastered = state.masteredIds.includes(word.id);
+  setRoundProgress(state.flashIndex + 1, words.length);
 
   stageEl.innerHTML = `
     <div class="stage-header">

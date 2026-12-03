@@ -3,105 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kim Academy by Teacher Kim — Juegos para Aprender Inglés</title>
+  <title>Kim Academy — Aprende Inglés Jugando</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #ffffff;
       --surface: #ffffff;
-      --text: #1b2437;
-      --muted: #5b6782;
-      --primary: #4f46e5;
-      --border: #dce4f2;
+      --text: #3c3c3c;
+      --muted: #777777;
+      --green: #58cc02;
+      --green-dark: #58a700;
+      --blue: #1cb0f6;
+      --blue-dark: #1899d6;
+      --gold: #ffc800;
+      --border: #e5e5e5;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, #e0e7ff 0%, var(--bg) 50%);
+      font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
-    .wrap {
-      max-width: 900px;
+    .topbar {
+      border-bottom: 2px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-inner {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 40px 18px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    header {
-      text-align: center;
-      margin-bottom: 32px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 2.5rem;
-      color: var(--primary);
+    .mascot {
+      font-size: 2.3rem;
+      line-height: 1;
     }
-    header p {
+    .brand-name {
       margin: 0;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
       color: var(--muted);
     }
-    .grid {
+    .pill-flag {
+      background: #f7f7f7;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 18px 48px;
+    }
+    .unit-banner {
+      background: var(--green);
+      color: #fff;
+      border-radius: 18px;
+      border-bottom: 5px solid var(--green-dark);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .unit-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.92;
+    }
+    .unit-banner h2 {
+      margin: 4px 0 2px;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+    .unit-banner p {
+      margin: 0;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+    .path-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: 1fr;
       gap: 18px;
     }
-    .card {
+    .lesson-card {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-bottom: 5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
       text-decoration: none;
       color: inherit;
-      box-shadow: 0 10px 24px rgba(27, 36, 55, 0.06);
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary);
+    .lesson-card:hover {
+      border-color: var(--blue);
+      border-bottom-color: var(--blue-dark);
+      transform: translateY(-2px);
     }
-    .icon { font-size: 2.4rem; }
+    .lesson-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 220px;
+    }
+    .node-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--green);
+      border-bottom: 5px solid var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
     .badge {
       display: inline-block;
-      width: fit-content;
-      background: #e0e7ff;
-      color: var(--primary);
+      background: #ddf4ff;
+      color: var(--blue-dark);
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
-    .card h2 {
-      margin: 0;
-      font-size: 1.2rem;
+    .lesson-left h3 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      font-weight: 900;
     }
-    .card p {
+    .lesson-left p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.94rem;
-      line-height: 1.45;
-    }
-    .cta {
-      margin-top: auto;
-      padding-top: 8px;
-      color: var(--primary);
-      font-weight: 700;
       font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .btn-duo {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-bottom: 4px solid var(--green-dark);
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
     }
     footer {
-      margin-top: 44px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 2px solid var(--border);
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
-      line-height: 1.6;
+      font-weight: 700;
+      line-height: 1.65;
     }
     footer a {
-      color: var(--primary);
+      color: var(--blue-dark);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 800;
     }
     footer a:hover {
       text-decoration: underline;
@@ -109,19 +212,40 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>🐿️ Kim Academy</h1>
-      <p>by Teacher Kim · San José, Costa Rica</p>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="mascot" aria-hidden="true">🐿️</span>
+        <div>
+          <h1 class="brand-name">Kim Academy</h1>
+          <p class="brand-sub">by Teacher Kim · San José, Costa Rica</p>
+        </div>
+      </div>
+      <div class="pill-flag">🇺🇸 Inglés Básico A1</div>
+    </div>
+  </header>
 
-    <main class="grid">
-      <a class="card" href="./vocabulario-a1/">
-        <span class="icon">🐿️</span>
-        <span class="badge">Nivel A1</span>
-        <h2>WordPlay — Vocabulario</h2>
-        <p>Juego de parejas, quiz rápido y tarjetas con pronunciación en inglés.</p>
-        <span class="cta">Jugar ahora →</span>
+  <div class="wrap">
+    <section class="unit-banner">
+      <div>
+        <div class="unit-label">Etapa 1 · Fundamentos</div>
+        <h2>Ruta de Aprendizaje</h2>
+        <p>Elige una lección para practicar vocabulario y pronunciación</p>
+      </div>
+      <span style="font-size:2.4rem" aria-hidden="true">🎯</span>
+    </section>
+
+    <main class="path-grid">
+      <a class="lesson-card" href="./vocabulario-a1/">
+        <div class="lesson-left">
+          <div class="node-circle">🐿️</div>
+          <div>
+            <span class="badge">Nivel A1</span>
+            <h3>WordPlay — Vocabulario</h3>
+            <p>Parejas de memoria, quiz interactivo con audio y tarjetas de estudio.</p>
+          </div>
+        </div>
+        <span class="btn-duo">Empezar</span>
       </a>
     </main>
 
